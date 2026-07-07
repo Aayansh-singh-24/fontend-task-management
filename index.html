@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TASK // DISPATCH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="deck">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">TASK</span><span class="brand-slash">//</span><span class="brand-sub">DISPATCH</span>
+    </div>
+    <div class="status-line" id="conn-status">
+      <span class="dot" id="conn-dot"></span>
+      <span id="conn-text">checking api…</span>
+    </div>
+    <div class="user-chip hidden" id="user-chip">
+      <span id="user-chip-name">—</span>
+      <button id="logout-btn" class="ghost-btn">log out</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- AUTH VIEW -->
+    <section id="view-auth" class="view">
+      <div class="auth-panel">
+
+        <div class="tab-row">
+          <button class="tab-btn active" data-tab="login">login</button>
+          <button class="tab-btn" data-tab="register">register</button>
+        </div>
+
+        <form id="login-form" class="ticket-form">
+          <p class="form-note">clock in with your username and password.</p>
+          <label>username
+            <input type="text" name="username" required autocomplete="username">
+          </label>
+          <label>password
+            <input type="password" name="password" required autocomplete="current-password">
+          </label>
+          <button type="submit" class="punch-btn">log in →</button>
+          <p class="form-error" id="login-error"></p>
+        </form>
+
+        <form id="register-form" class="ticket-form hidden">
+          <p class="form-note">open a new dispatch account.</p>
+          <label>name
+            <input type="text" name="name" required>
+          </label>
+          <label>username
+            <input type="text" name="username" required>
+          </label>
+          <label>email
+            <input type="email" name="email" required>
+          </label>
+          <label>password
+            <input type="password" name="password" required minlength="4">
+          </label>
+          <button type="submit" class="punch-btn">create account →</button>
+          <p class="form-error" id="register-error"></p>
+        </form>
+
+      </div>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="view-dashboard" class="view hidden">
+
+      <div class="board-header">
+        <div class="greeting">
+          <span class="eyebrow">now dispatching for</span>
+          <h1 id="greeting-name">—</h1>
+        </div>
+        <div class="tally">
+          <div class="tally-cell">
+            <span class="tally-num" id="tally-open">0</span>
+            <span class="tally-label">pending</span>
+          </div>
+          <div class="tally-cell">
+            <span class="tally-num" id="tally-done">0</span>
+            <span class="tally-label">done</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="task-form" class="ticket-form inline-form">
+        <input type="hidden" name="edit_id" value="">
+        <label class="grow">title
+          <input type="text" name="title" placeholder="e.g. push assignment to prod" required>
+        </label>
+        <label class="grow">description
+          <input type="text" name="description" placeholder="details…" required>
+        </label>
+        <button type="submit" class="punch-btn" id="task-submit-btn">file ticket →</button>
+        <button type="button" class="ghost-btn hidden" id="task-cancel-btn">cancel edit</button>
+      </form>
+      <p class="form-error" id="task-error"></p>
+
+      <div id="board-empty" class="board-empty hidden">
+        board is clear. file a ticket above to get started.
+      </div>
+
+      <div id="task-board" class="board"></div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer-note">
+    api base: <code id="api-base-display"></code> — edit <code>js/config.js</code> to point elsewhere.
+  </footer>
+
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
